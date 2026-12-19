@@ -61,7 +61,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(
-                List.of("https://salesforce-crud-application-cdij.onrender.com/")
+                List.of("https://salesforce-crud-application-site.onrender.com")
         );
 
         config.setAllowedMethods(
