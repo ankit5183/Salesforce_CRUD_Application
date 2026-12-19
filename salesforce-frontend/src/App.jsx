@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
-import import API_URL from "./Config";
+import API_URL from "./Config";
 const objectFields = {
   Account: [
     { name: "Name", label: "Account Name", required: true },
