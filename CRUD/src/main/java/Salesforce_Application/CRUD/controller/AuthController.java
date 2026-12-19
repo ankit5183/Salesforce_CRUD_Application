@@ -15,11 +15,9 @@ public class AuthController {
     public Map<String, Object> loginSuccess(
             @AuthenticationPrincipal OAuth2User user) {
 
-        return Map.of(
-                "message", "Salesforce login successful!",
-                "name", user.getAttribute("name"),
-                "email", user.getAttribute("email")
-        );
+         return new RedirectView(
+        "https://salesforce-crud-application-site.onrender.com/"
+    );
     }
 }
 
