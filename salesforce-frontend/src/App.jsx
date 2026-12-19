@@ -102,7 +102,7 @@ const loadRecords = async (objectName) => {
     setError("");
 
     const response = await fetch(
-      `http://localhost:8080/api/salesforce/records/${objectName}`,
+      `{API_URL}/api/salesforce/records/${objectName}`,
       {
         method: "GET",
         credentials: "include"
@@ -157,7 +157,7 @@ const handleDelete = async (recordId) => {
 
     // Get CSRF token
     const csrfResponse = await fetch(
-      "http://localhost:8080/api/csrf",
+      "{API_URL}/api/csrf",
       { credentials: "include" }
     );
 
@@ -169,7 +169,7 @@ const handleDelete = async (recordId) => {
 
     // Delete record
     const response = await fetch(
-      `http://localhost:8080/api/salesforce/records/${selectedObject}/${recordId}`,
+      `{API_URL}/api/salesforce/records/${selectedObject}/${recordId}`,
       {
         method: "DELETE",
         credentials: "include",
@@ -202,7 +202,7 @@ async function handleCreate(event) {
 
   try {
     const csrfResponse = await fetch(
-      "http://localhost:8080/api/csrf",
+      "{API_URL}/api/csrf",
       { credentials: "include" }
     );
 
@@ -226,8 +226,8 @@ async function handleCreate(event) {
     const isEditing = editingId !== null;
 
     const url = isEditing
-      ? `http://localhost:8080/api/salesforce/records/${selectedObject}/${editingId}`
-      : `http://localhost:8080/api/salesforce/records/${selectedObject}`;
+      ? `{API_URL}/api/salesforce/records/${selectedObject}/${editingId}`
+      : `{API_URL}/api/salesforce/records/${selectedObject}`;
 
     const response = await fetch(url, {
       method: isEditing ? "PUT" : "POST",
