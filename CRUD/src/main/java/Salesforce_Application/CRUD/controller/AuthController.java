@@ -12,8 +12,8 @@ import java.util.Map;
 public class AuthController {
 
     @GetMapping("/auth/success")
-    public Map<String, Object> loginSuccess(
-            @AuthenticationPrincipal OAuth2User user) {
+   public RedirectView loginSuccess(
+        @AuthenticationPrincipal OAuth2User user) {
 
          return new RedirectView(
         "https://salesforce-crud-application-site.onrender.com/"
