@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
-import {VITE_API_URL} from "./Config.js";
-const API_URL = process.env.VITE_API_URL;
+import import API_URL from "./Config";
 const objectFields = {
   Account: [
     { name: "Name", label: "Account Name", required: true },
