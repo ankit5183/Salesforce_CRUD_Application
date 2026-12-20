@@ -57,25 +57,37 @@ const objectFields = {
   ],
 
   Case: [
-    {name: "CaseNumber", label: "Case Number"},
-    { name: "Subject", label: "Subject", required: true },
-    {
-      name: "Status",
-      label: "Status",
-      type: "select",
-      required: true,
-      options: ["New", "Working", "Escalated", "Closed"],
-    },
-    {
-      name: "Origin",
-      label: "Origin",
-      type: "select",
-      required: true,
-      options: ["Phone", "Email", "Web"],
-    },
-    { name: "Priority", label: "Priority", type: "select",
-      options: ["Low", "Medium", "High"] },
-  ],
+  {
+    name: "CaseNumber",
+    label: "Case Number",
+    readonly: true
+  },
+  {
+    name: "Subject",
+    label: "Subject",
+    required: true
+  },
+  {
+    name: "Status",
+    label: "Status",
+    type: "select",
+    required: true,
+    options: ["New", "Working", "Escalated", "Closed"]
+  },
+  {
+    name: "Origin",
+    label: "Origin",
+    type: "select",
+    required: true,
+    options: ["Phone", "Email", "Web"]
+  },
+  {
+    name: "Priority",
+    label: "Priority",
+    type: "select",
+    options: ["Low", "Medium", "High"]
+  }
+],
 };
 
 function App() {
@@ -230,13 +242,17 @@ async function handleCreate(event) {
     const payload = {};
 
     fields.forEach((field) => {
-      const value = formData[field.name];
+  const value = formData[field.name];
 
-      if (value !== undefined && value !== "") {
-        payload[field.name] =
-          field.type === "number" ? Number(value) : value;
-      }
-    });
+  if (
+    !field.readonly &&
+    value !== undefined &&
+    value !== ""
+  ) {
+    payload[field.name] =
+      field.type === "number" ? Number(value) : value;
+  }
+});
 
     const isEditing = editingId !== null;
 
@@ -362,11 +378,12 @@ async function handleCreate(event) {
                 </select>
               ) : (
                 <input
-                  type={field.type || "text"}
-                  value={formData[field.name] || ""}
-                  required={field.required}
-                  onChange={(e) =>
-                    handleInputChange(field.name, e.target.value)
+                   type={field.type || "text"}
+                   value={formData[field.name] || ""}
+                   required={field.required}
+                   readOnly={field.readonly || false}
+                   onChange={(e) =>
+                   handleInputChange(field.name, e.target.value)
                   }
                 />
               )}
