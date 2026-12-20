@@ -212,20 +212,21 @@ async function handleCreate(event) {
   setSuccess("");
 
   try {
-    const csrfResponse = await fetch(
-      `${API_URL}/api/csrf`,
-      {
-        method: "GET",
-        credentials: "include"
-      }
-    );
+    // Get CSRF token
+    const csrfResponse = await fetch(`${API_URL}/api/csrf`, {
+      method: "GET",
+      credentials: "include",
+    });
 
     if (!csrfResponse.ok) {
-      throw new Error("Could not obtain CSRF token");
+      throw new Error("Failed to obtain CSRF token");
     }
 
     const csrf = await csrfResponse.json();
 
+    console.log("CSRF response:", csrf);
+
+    // Prepare payload
     const payload = {};
 
     fields.forEach((field) => {
@@ -248,13 +249,19 @@ async function handleCreate(event) {
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
-        [csrf.headerName]: csrf.token
+        [csrf.headerName]: csrf.token,
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
     });
 
+    const responseText = await response.text();
+
     if (!response.ok) {
-      throw new Error("Unable to save Salesforce record");
+      console.error("Save response:", response.status, responseText);
+
+      throw new Error(
+        `Save failed (${response.status}): ${responseText}`
+      );
     }
 
     setSuccess(
@@ -270,12 +277,12 @@ async function handleCreate(event) {
     await loadRecords(selectedObject);
 
   } catch (err) {
+    console.error("Save error:", err);
     setError(err.message);
   } finally {
     setSaving(false);
   }
 }
-
 
   function handleEdit(record) {
    const initialData = {};
