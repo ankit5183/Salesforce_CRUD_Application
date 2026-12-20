@@ -28,11 +28,13 @@ public class SecurityConfig {
             )
 
             .csrf(csrf -> csrf
-                .csrfTokenRepository(csrfRepository)
-                .csrfTokenRequestHandler(
-                    new CsrfTokenRequestAttributeHandler()
+                .CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+                 csrfRepository.setCookieCustomizer(cookie -> cookie
+                 .sameSite("None")
+                 .secure(true)
+                 .path("/")
                 )
-            )
+            );
 
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
