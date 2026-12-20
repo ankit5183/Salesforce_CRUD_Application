@@ -32,7 +32,7 @@ public ResponseEntity<?> checkLogin(
         @AuthenticationPrincipal OAuth2User user) {
 
          return new RedirectView(
-        "https://salesforce-crud-application-site.onrender.com/"
+        "https://salesforce-crud-application-site.onrender.com"
     );
     }
     
