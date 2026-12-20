@@ -34,5 +34,10 @@ public ResponseEntity<?> checkLogin(
         "https://salesforce-crud-application-site.onrender.com/"
     );
     }
+    
+    @GetMapping("/csrf")
+    public CsrfToken csrf(CsrfToken csrfToken) {
+        return csrfToken;
+    }
 }
 
