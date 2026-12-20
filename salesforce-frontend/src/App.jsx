@@ -143,6 +143,7 @@ const loadRecords = async (objectName) => {
     }));
   }
 
+
 const handleDelete = async (recordId) => {
   const confirmed = window.confirm(
     "Are you sure you want to delete this record?"
@@ -154,10 +155,12 @@ const handleDelete = async (recordId) => {
     setError("");
     setSuccess("");
 
-    // Get CSRF token
     const csrfResponse = await fetch(
-      '${API_URL}/api/csrf',
-      { credentials: "include" }
+      `${API_URL}/csrf`,
+      {
+        method: "GET",
+        credentials: "include"
+      }
     );
 
     if (!csrfResponse.ok) {
@@ -166,7 +169,6 @@ const handleDelete = async (recordId) => {
 
     const csrf = await csrfResponse.json();
 
-    // Delete record
     const response = await fetch(
       `${API_URL}/api/salesforce/records/${selectedObject}/${recordId}`,
       {
@@ -192,6 +194,7 @@ const handleDelete = async (recordId) => {
 };
 
 
+
 async function handleCreate(event) {
   event.preventDefault();
 
@@ -201,8 +204,11 @@ async function handleCreate(event) {
 
   try {
     const csrfResponse = await fetch(
-      '${API_URL}/api/csrf',
-      { credentials: "include" }
+      `${API_URL}/csrf`,
+      {
+        method: "GET",
+        credentials: "include"
+      }
     );
 
     if (!csrfResponse.ok) {
@@ -233,9 +239,9 @@ async function handleCreate(event) {
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
-        [csrf.headerName]: csrf.token,
+        [csrf.headerName]: csrf.token
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(payload)
     });
 
     if (!response.ok) {
