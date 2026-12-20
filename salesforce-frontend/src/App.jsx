@@ -145,43 +145,52 @@ const loadRecords = async (objectName) => {
 
 
 const handleDelete = async (recordId) => {
-  const confirmed = window.confirm(
-    "Are you sure you want to delete this record?"
-  );
+  if (!recordId) {
+    setError("Salesforce record ID is missing!");
+    return;
+  }
 
-  if (!confirmed) return;
+  if (!window.confirm("Are you sure you want to delete this record?")) {
+    return;
+  }
 
   try {
     setError("");
     setSuccess("");
 
-    const csrfResponse = await fetch(
-      `${API_URL}/api/csrf`,
-      {
-        method: "GET",
-        credentials: "include"
-      }
-    );
+    // Get CSRF token
+    const csrfResponse = await fetch(`${API_URL}/api/csrf`, {
+      method: "GET",
+      credentials: "include",
+    });
 
     if (!csrfResponse.ok) {
-      throw new Error("Could not get CSRF token");
+      throw new Error("Failed to obtain CSRF token");
     }
 
     const csrf = await csrfResponse.json();
 
+    console.log("CSRF response:", csrf);
+
+    // Delete record
     const response = await fetch(
       `${API_URL}/api/salesforce/records/${selectedObject}/${recordId}`,
       {
         method: "DELETE",
         credentials: "include",
         headers: {
-          [csrf.headerName]: csrf.token
-        }
+          [csrf.headerName]: csrf.token,
+        },
       }
     );
 
+    const responseText = await response.text();
+
     if (!response.ok) {
-      throw new Error("Failed to delete record");
+      console.error("Delete response:", response.status, responseText);
+      throw new Error(
+        `Delete failed (${response.status}): ${responseText}`
+      );
     }
 
     setSuccess("Record deleted successfully!");
@@ -189,10 +198,10 @@ const handleDelete = async (recordId) => {
     await loadRecords(selectedObject);
 
   } catch (err) {
+    console.error("Delete error:", err);
     setError(err.message);
   }
 };
-
 
 
 async function handleCreate(event) {
