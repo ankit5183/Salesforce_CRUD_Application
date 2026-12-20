@@ -156,7 +156,7 @@ const handleDelete = async (recordId) => {
     setSuccess("");
 
     const csrfResponse = await fetch(
-      `${API_URL}/csrf`,
+      `${API_URL}/api/csrf`,
       {
         method: "GET",
         credentials: "include"
@@ -204,7 +204,7 @@ async function handleCreate(event) {
 
   try {
     const csrfResponse = await fetch(
-      `${API_URL}/csrf`,
+      `${API_URL}/api/csrf`,
       {
         method: "GET",
         credentials: "include"
