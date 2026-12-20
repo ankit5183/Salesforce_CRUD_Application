@@ -7,7 +7,7 @@ function Login() {
 
   const handleLogin = () => {
     window.location.href =
-      `${API_URL}oauth2/authorization/salesforce`;
+      `${API_URL}/oauth2/authorization/salesforce`;
   };
 
   return (
