@@ -1,4 +1,3 @@
-
 package Salesforce_Application.CRUD.config;
 
 import java.util.List;
@@ -21,36 +20,43 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
+        CookieCsrfTokenRepository csrfRepository =
+                CookieCsrfTokenRepository.withHttpOnlyFalse();
+
         http
-                .cors(cors -> cors
-                        .configurationSource(corsConfigurationSource())
-                )
+            // CORS configuration
+            .cors(cors -> cors
+                .configurationSource(corsConfigurationSource())
+            )
 
-                .csrf(csrf -> csrf
-                        .csrfTokenRepository(
-                                CookieCsrfTokenRepository.withHttpOnlyFalse()
-                        )
-                        .csrfTokenRequestHandler(
-                                new CsrfTokenRequestAttributeHandler()
-                        )
+            // CSRF protection
+            .csrf(csrf -> csrf
+                .csrfTokenRepository(csrfRepository)
+                .csrfTokenRequestHandler(
+                    new CsrfTokenRequestAttributeHandler()
                 )
+            )
 
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/",
-                                "/error",
-                                "/login",
-                                "/auth/success",
-                                "/csrf",
-                                "/favicon.ico"
-                        ).permitAll()
-                        .requestMatchers("/oauth2/**").permitAll()
-                        .anyRequest().authenticated()
-                )
+            // Authorization
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(
+                    "/",
+                    "/error",
+                    "/login",
+                    "/auth/success",
+                    "/api/csrf",
+                    "/favicon.ico"
+                ).permitAll()
 
-                .oauth2Login(oauth -> oauth
-                        .defaultSuccessUrl("/auth/success", true)
-                );
+                .requestMatchers("/oauth2/**").permitAll()
+
+                .anyRequest().authenticated()
+            )
+
+            // OAuth2 login
+            .oauth2Login(oauth -> oauth
+                .defaultSuccessUrl("/auth/success", true)
+            );
 
         return http.build();
     }
@@ -60,16 +66,28 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
+        // React frontend URL
         config.setAllowedOrigins(
-                List.of("https://salesforce-crud-application-site.onrender.com")
+            List.of(
+                "https://salesforce-crud-application-site.onrender.com"
+            )
         );
 
+        // Allowed HTTP methods
         config.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+            List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "OPTIONS"
+            )
         );
 
+        // Allowed headers
         config.setAllowedHeaders(List.of("*"));
 
+        // Allow cookies
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
