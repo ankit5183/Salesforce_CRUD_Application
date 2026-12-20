@@ -11,7 +11,7 @@ function AuthWrapper() {
 
   useEffect(() => {
 
-    fetch(`${API_URL}api/auth/status`, {
+    fetch(`${API_URL}/api/auth/status`, {
       credentials: "include"
     })
       .then(response => {
