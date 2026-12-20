@@ -55,9 +55,9 @@ public class SalesforceService {
             case "Opportunity" ->
                     "Id, Name, StageName, Amount, CloseDate";
             case "Lead" ->
-                    "Id, Name, Company, Email, Status";
+                    "Id, FirstName, LastName, Company, Email, Status";
             case "Contact" ->
-                    "Id, Name, Email, Phone, Title";
+                    "Id, FirstName, LastName, Email, Phone, Title";
             case "Case" ->
                     "Id, CaseNumber, Subject, Status, Origin, Priority";
             default -> throw new IllegalArgumentException(
