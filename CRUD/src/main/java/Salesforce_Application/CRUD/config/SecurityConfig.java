@@ -75,7 +75,7 @@ public class SecurityConfig {
                 "GET",
                 "POST",
                 "PUT",
-                "POST"
+                "POST",
                 "DELETE",
                 "OPTIONS"
             )
