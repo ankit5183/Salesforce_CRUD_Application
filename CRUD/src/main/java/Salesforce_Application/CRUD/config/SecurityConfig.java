@@ -19,24 +19,34 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
+        // CSRF Repository
         CookieCsrfTokenRepository csrfRepository =
                 CookieCsrfTokenRepository.withHttpOnlyFalse();
 
+        // Configure CSRF Cookie
+        csrfRepository.setCookieCustomizer(cookie -> cookie
+                .sameSite("None")
+                .secure(true)
+                .path("/")
+        );
+
         http
+            // CORS Configuration
             .cors(cors -> cors
                 .configurationSource(corsConfigurationSource())
             )
 
+            // CSRF Configuration
             .csrf(csrf -> csrf
-                .CookieCsrfTokenRepository csrfRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
-                 csrfRepository.setCookieCustomizer(cookie -> cookie
-                 .sameSite("None")
-                 .secure(true)
-                 .path("/")
+                .csrfTokenRepository(csrfRepository)
+                .csrfTokenRequestHandler(
+                    new CsrfTokenRequestAttributeHandler()
                 )
-            );
+            )
 
+            // Authorization Configuration
             .authorizeHttpRequests(auth -> auth
+
                 .requestMatchers(
                     "/",
                     "/error",
@@ -54,6 +64,7 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
 
+            // OAuth2 Login
             .oauth2Login(oauth -> oauth
                 .defaultSuccessUrl("/auth/success", true)
             );
@@ -61,6 +72,7 @@ public class SecurityConfig {
         return http.build();
     }
 
+    // CORS Configuration
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -77,17 +89,18 @@ public class SecurityConfig {
                 "GET",
                 "POST",
                 "PUT",
-                "POST",
                 "DELETE",
                 "OPTIONS"
             )
         );
 
-        config.setAllowedHeaders(List.of(
-            "Content-Type",
-            "X-XSRF-TOKEN",
-            "X-CSRF-TOKEN"
-        ));
+        config.setAllowedHeaders(
+            List.of(
+                "Content-Type",
+                "X-XSRF-TOKEN",
+                "X-CSRF-TOKEN"
+            )
+        );
 
         config.setAllowCredentials(true);
 
