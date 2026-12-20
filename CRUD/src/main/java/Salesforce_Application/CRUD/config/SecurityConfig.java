@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
@@ -24,12 +23,10 @@ public class SecurityConfig {
                 CookieCsrfTokenRepository.withHttpOnlyFalse();
 
         http
-            // CORS configuration
             .cors(cors -> cors
                 .configurationSource(corsConfigurationSource())
             )
 
-            // CSRF protection
             .csrf(csrf -> csrf
                 .csrfTokenRepository(csrfRepository)
                 .csrfTokenRequestHandler(
@@ -37,7 +34,6 @@ public class SecurityConfig {
                 )
             )
 
-            // Authorization
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/",
@@ -45,15 +41,17 @@ public class SecurityConfig {
                     "/login",
                     "/auth/success",
                     "/api/csrf",
-                    "/favicon.ico"
+                    "/favicon.ico",
+                    "/oauth2/**"
                 ).permitAll()
 
-                .requestMatchers("/oauth2/**").permitAll()
+                .requestMatchers(
+                    "/api/salesforce/**"
+                ).authenticated()
 
                 .anyRequest().authenticated()
             )
 
-            // OAuth2 login
             .oauth2Login(oauth -> oauth
                 .defaultSuccessUrl("/auth/success", true)
             );
@@ -66,14 +64,12 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        // React frontend URL
         config.setAllowedOrigins(
             List.of(
                 "https://salesforce-crud-application-site.onrender.com"
             )
         );
 
-        // Allowed HTTP methods
         config.setAllowedMethods(
             List.of(
                 "GET",
@@ -84,10 +80,12 @@ public class SecurityConfig {
             )
         );
 
-        // Allowed headers
-        config.setAllowedHeaders(List.of("*"));
+        config.setAllowedHeaders(List.of(
+            "Content-Type",
+            "X-XSRF-TOKEN",
+            "X-CSRF-TOKEN"
+        ));
 
-        // Allow cookies
         config.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
