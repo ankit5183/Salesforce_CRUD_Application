@@ -1,6 +1,4 @@
-# Salesforce CRUD Management Application
-[[Open]](https://salesforce-crud-application-site.onrender.com/)
-
+# Salesforce CRUD Management Application [[Open]](https://salesforce-crud-application-site.onrender.com/)
 A full-stack web application built using React.js and Spring Boot that allows users to perform CRUD (Create, Read, Update, Delete) operations on Salesforce standard objects without using the native Salesforce interface.
 
 # 🚀 Features
@@ -52,6 +50,7 @@ The application uses Salesforce OAuth 2.0 to securely authenticate users and obt
 👨‍💻 Author
 Ankit Kumar
 Software Engineer
+
 📌 Java | Spring Boot | React | Python | AWS | SQL | FastAPI
 
 [Linkedin](www.linkedin.com/in/ankit-kumar-52830922a)
